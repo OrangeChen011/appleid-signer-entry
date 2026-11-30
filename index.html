@@ -49,11 +49,33 @@ footer {
 
 <div class="card">
   <h1>Apple ID 签名服务</h1>
-  <p class="status"><span class="dot off"></span>服务离线</p>
-  <p class="desc">服务是按需开启的：去 Actions 页点 Run workflow 开机，约 1–2 分钟后刷新本页，就能自动跳到签名服务。</p>
-  <a class="btn gray" href="https://github.com/OrangeChen011/appleid-signer-actions/actions/workflows/signer.yml">去开启服务</a>
-  <p class="desc">离线是常态，不用担心——没人用的时候它本来就该关着，省额度。</p>
+  <p class="status"><span class="dot on"></span>服务在线</p>
+  <p class="time">更新于 2026-11-30 21:29（北京时间）· 2026-11-30 13:29 UTC</p>
+  <p class="desc"><span id="count">5</span> 秒后自动前往签名服务，也可以直接点下面的按钮。</p>
+  <a class="btn" href="https://about-clearing-aaron-agree.trycloudflare.com">前往签名服务</a>
+  <p class="count"><button class="stay" id="stay" type="button">留在本页</button></p>
+  <p class="desc">打开后先输本次运行的网页登录密码，密码在私密仓库的运行 Summary 里。</p>
 </div>
+<script>
+(function () {
+  var url = "https://about-clearing-aaron-agree.trycloudflare.com";
+  var left = 5;
+  var el = document.getElementById("count");
+  var timer = setInterval(function () {
+    left -= 1;
+    if (left <= 0) {
+      clearInterval(timer);
+      window.location.href = url;
+      return;
+    }
+    if (el) { el.textContent = left; }
+  }, 1000);
+  document.getElementById("stay").addEventListener("click", function () {
+    clearInterval(timer);
+    if (el) { el.textContent = "已取消自动跳转，点上面的按钮"; }
+  });
+})();
+</script>
 <footer>永久入口页 · 地址不变，服务按需开启</footer>
 </body>
 </html>
